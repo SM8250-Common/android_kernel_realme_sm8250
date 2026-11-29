@@ -2610,6 +2610,11 @@ static ssize_t proc_game_switch_write(struct file *file,
 		return count;
 	}
 
+	if (count > sizeof(buf) - 1) {
+		TPD_INFO("%s: input too long (%zu)\n", __func__, count);
+		return count;
+	}
+
 	memset(buf, 0, sizeof(buf));
 	if (copy_from_user(buf, buffer, count)) {
 		TPD_INFO("%s: read proc input error.\n", __func__);
